@@ -34,6 +34,7 @@ Qatom Scorecard scores every public listing against this guide. A seller who fol
 - Setup recipe for every use case (Centaur League, Harcourt NAV, freight, video, MCP Apps, and more): https://github.com/StarwaterHeaven/qatom-use-cases
 - Running the store after launch in the Qatom Console (assets, transactions, distributions, twin paywalls): https://github.com/StarwaterHeaven/qatom-console-skill
 - Worker starter template and examples (Mexican freight trip status, paid video stream): https://github.com/StarwaterHeaven/qatom-hack-the-andes
+- Qatom developer docs and API reference: https://docs.qatom.ai ; every capability step by step: https://www.qatom.ai/capabilities
 - Qatom: https://qatom.ai
 
 ## Contributors

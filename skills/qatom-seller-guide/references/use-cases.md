@@ -1,6 +1,6 @@
 # Qatom use-case library
 
-Every pattern we know of, with a live example where one exists. Catalog ids and prices are from the public Qatom catalog as of 7 Oct 2026; run `catalog_search` for the current list. Use this in stage 0 to suggest a first item, and in stage 2 to borrow a proven shape.
+Every pattern we know of, with a live example where one exists. Catalog ids and prices are from the public Qatom catalog as of 10 Dec 2026; run `catalog_search` for the current list. Use this in stage 0 to suggest a first item, and in stage 2 to borrow a proven shape.
 
 ## A. Pay-per-call answers (the default first item)
 
@@ -8,6 +8,7 @@ Every pattern we know of, with a live example where one exists. Catalog ids and 
 A computed answer at the buyer's inputs. Stateless, read-only, the data already exists.
 - **Harcourt Mining NAV Query** (#24, 1.000): mining NAV per share; ticker alone gives NAV at the latest close; metal prices or a discount rate turn it into a scenario. The reference case for the whole guide: one item per product family, aliases from the catalog, `defaulted_inputs`, `out_of_range`, generated `llms.txt`.
 - **BTC Options Market Read** (#22, Market Structure OS, 0.000001): a plain-English read of what the options market prices for a date. Shows how small a price can go.
+- **FaithScreen** (#265 screen a company 0.150, #266 a portfolio of up to 50 25.000, #267 Deep Screen 1.500; featured tools on its own server): live public-filings data, a not-advice line in each description. The Deep Screen is slow work done right: it returns a report link at once, says results usually take 2–5 minutes, and offers a free item to fetch the finished report.
 - **Spreadsheet formulas as tools** (#41–#77, 0.001–0.002 each): loan payment, CAGR, break-even, unit price, sales tax, paint for a room. One spreadsheet becomes thirty-seven tools. Good for anyone whose value lives in Excel.
 
 ### A2. Live status or record lookup
@@ -34,12 +35,13 @@ A paid action that moves something sensitive between an agent and a person, with
 ## B. Content and media
 
 ### B1. Documents and reports
-Sell a short-lived download link, not the file: `download_url`, `expires_at`, `bytes`, `sha256`, `pages`. One item per price tier. A free metadata call returns title, abstract and tier.
+Either answer with the file itself (a PDF up to 10 MiB: Qatom keeps it and gives the buyer a 24-hour download link) or with your own short-lived link: `download_url`, `expires_at`, `bytes`, `sha256`, `pages`. One item per price tier. A free metadata call returns title, abstract and tier.
+- **Harcourt NAV Report** (#193, 15.000): `view_url` and `download_url`, valid 24 hours.
 - Live customer: Digital Experience Corp paywalls its media library this way.
 
 ### B2. Video streams (HLS)
 Each purchase returns a signed HLS playlist URL, a player URL and a poster.
-- **ISS Earth Observations Video Demo** (#27, Dobox, 0.100).
+- **ISS Earth Observations Video Demo** (#27, Dobox, 0.250).
 - Live customer: Atlalux runs white-label video monetization.
 
 ### B3. Access pass or membership
@@ -59,6 +61,7 @@ Most calls in a good storefront are free: search, view, status, leaderboard, spe
 ### C3. Credits and resale
 Sell units of something the buyer spends later: compute credits, API credits, discounted aftermarket capacity.
 - **Compute Credits** (#79, 0.100).
+- **Newsroom: newsdesk credit** (#291, Dmitri Sotnikov, 5.000): credit on the seller's own service, tied to the buyer's email (they sign in to the service with the same Qatom login); creating a newsdesk and each model call it makes draw it down at published rates (model price plus 20%, capped), and a desk pauses when it runs out. A free overview item comes first.
 
 ### C4. Orders and bookings (with a human yes)
 An agent places an order or booking on the buyer's behalf. Keep a preview step and a confirmation token so money moves only after a human says yes.
@@ -71,6 +74,14 @@ People report by WhatsApp or text; a messaging agent relays each report to the s
 A QR code on a pack, poster or receipt opens a giving page; the page creates a gift with a reference and opens a Qatom checkout for a fixed-amount item; the endpoint verifies the sale, records the gift once, and the giver gets a thank-you page and receipt. A public records page and a partner view show every gift with its Qatom transaction.
 - **Donate-on-Pack**, Glacier Fresh x WaterAid Canada (#219 $1, #220 $2, #221 $3, each requiring `gift_ref`; #222 free feedback; seller GiveDemo; live demo with real payments since 24 Oct 2026, at https://give.agentkepler.tech). Qatom will donate the total collected to WaterAid Canada. Recipe 12 in the use-cases repo.
 
+### C7. Batch payments in one cart (per-unit lines)
+A business pays for a batch of units at once: tyres in a consignment, claims in a co-op period, lines on a statement. One catalog item per payment type, priced per unit, with the unit's identifier and the batch id as required inputs; the payer adds one line per unit and pays the cart once (one approval). Each line is its own sale and its own call to the endpoint, carrying the identifier. A free `due` URL tells each payer what they owe. Today a cart holds 25 lines (50 units); larger enterprise carts (one transfer, one receipt, one call for all lines) are on Qatom's roadmap.
+- **SANDSphere tyre demo** (#242 generator 0.120, #243 hauler 0.040, #244 hub 0.100, #245 processor 0.260 per tyre; Sandsphere Tire (Demo); real money, fictitious tyres). Recipe 13 in the use-cases repo.
+
+### C8. Commission and revenue-share runs
+A month's commission statement checked line by line against the payee's own records, then paid as one cart, split at source: one item per line type and payee (a distributor's override, an advisor's share), each paying into that payee's wallet; disputed lines held back; chargebacks returned as their own linked lines.
+- **Commission Rail (Demo)** for SenderoCloud (#274–#283, 1/1000 scale, fictitious deals, live 6–7 Dec 2026). Recipe 14 in the use-cases repo.
+
 ## D. Platform and buyer patterns
 
 ### D1. Programmatic buyer
@@ -82,7 +93,7 @@ A platform lets its own users buy and sell through Qatom inside its product, tak
 - Live customer: Northern Village.
 
 ### D3. Seller agent
-An agent that sells a merchant's catalog in chat (web, WhatsApp) and closes fixed-price sales. Configurable seller agents are on the Qatom roadmap; until then, a Claude skill plus the master MCP does it.
+An agent that sells a merchant's catalog in chat (web, WhatsApp, voice) and closes fixed-price sales by handing the shopper a Qatom checkout link. On Max and above, Qatom can install it as a **managed agent** on the seller's own MCP server (its own client credentials; search, carts and checkout links; never a wallet). Otherwise a skill plus the master MCP (`guest_checkout`, `guest_checkout_result`) does it.
 
 ## E. Storefront defaults (every seller)
 

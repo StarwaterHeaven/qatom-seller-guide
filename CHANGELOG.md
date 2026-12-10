@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.17 — 10 December 2026
+
+A review of the whole guide against the platform as it stands on 10 Dec 2026: the live Qatom MCP tool list, the public catalog, the current API and the latest demos (FaithScreen, the Harcourt NAV and ISS in-chat apps, SANDSphere batch carts, the SenderoCloud commission run).
+
+- **Plans and Credits.** "Before you start" and the launch checks now describe Credits (each sale uses 1 of the seller's Credits; Builder 5,000 a month) instead of the old 25-transactions limit, and say the seller's own MCP server comes with Pro and above, which private items, featured tools and item apps need.
+- **§2 Delivering a file.** A paid call can answer with a PDF, ZIP or image: Qatom relays it, keeps it (up to 10 MiB, scanned) and gives the buyer a 24-hour download link. Matching `Content-Type`, a `Content-Disposition` file name, and when to keep using your own signed link.
+- **§2 Test calls from the app designer** (`X-Qatom-Test: true`, no transaction id): answer with a sample and do no real work.
+- **§2 Page-started checkouts.** Open the checkout from your server with the account's bearer token to read its outcome back for 24 hours; a public-secret checkout has no owner. Pay buttons (the payment element) now record sales and call the endpoint like any purchase.
+- **§2 Confirmation screen.** Qatom now lays every answer out as one summary that the checkout page and buyers' agents both show; how it picks the title, labels links and fields, and its limits.
+- **§2 Carts.** Today's limits (25 lines, 20 per line, 50 units), failed lines not charged, and the batch pattern (one item per payment type, the unit id as a required input).
+- **§4 and §5.** `account_sales` per item, `account_update_item` archiving, the app tools; the `llms.txt` "How to call" line now names `guest_checkout_result`.
+- **§7 Item apps.** New: design what a buyer sees in the chat with `account_app` and `account_define_app` (or the dashboard designer): states, blocks, bindings, the sandboxed `html` block, where it shows (the seller's own server, not the master MCP) and the rules. The separate free MCP server stays the pattern for views beyond a purchase.
+- **After launch.** `account_sales` from chat, and managed seller agents on Max and above.
+- **Launch checks:** file answers, test calls, and buying an item with an app on the seller's own server.
+- **Pattern library:** FaithScreen (A1), Harcourt NAV Report and direct files (B1), ISS price now 0.250, Newsroom newsdesk credit #291 (C3), new C7 batch payments in one cart (SANDSphere) and C8 commission runs (SenderoCloud demo), seller agents (D3).
+- **Support email is now hello@qatom.ai** (Qatom, 10 Dec 2026), in the refunds paragraph and the platform notes. Item apps: Qatom is working on showing MCP apps without the buyer adding another connector.
+- **Platform notes:** a "December 2026" section (Credits, item apps, test calls, delivered files, result summary, guest checkout outcome, cart limits, pay buttons, shared item wallets, managed agents, the full account tool list, support), and corrections to the "not retrievable later" and "410" notes. Docs now point to docs.qatom.ai.
+
 ## 1.16 — 23 November 2026
 
 From the first live card purchase through the pay-me link pilot (FaithScreen Deep Screen, item 267, 23 Nov 2026).
