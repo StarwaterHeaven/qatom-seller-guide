@@ -370,7 +370,7 @@ Required checks:
 
 Every storefront should carry:
 
-- **A free customer-feedback item** (price 0): `message` (required, 3 to 2000 characters), optional `from_email`, `subject_ref` (an order, match or item id). The endpoint stores the message and forwards it to the seller's account email, with a rate cap (for example 30 an hour). Reference implementation: Centaur League's `customer_feedback`. Template: https://github.com/StarwaterHeaven/qatom-hack-the-andes/tree/main/template (store it in KV or email it; never accept feedback nobody will read).
+- **A free customer-feedback item** (price 0): `message` (required, 3 to 2000 characters), optional `from_email`, `subject_ref` (an order, match or item id). The endpoint stores the message and **forwards it to the seller's account email** (Observed 29 Dec 2026: a seller expects feedback in the inbox; KV-only storage means the merchant never sees it). With a rate cap (for example 30 an hour). Reference implementation: TinyFish on Qatom (item 316) — the Worker stores to KV and exposes a guarded read-only `feedback/pending?since=<ts>` route; a 15-minute operator-side pusher (cloud box cron) polls it and emails each message to the merchant's account email via a transactional Gmail API account, idempotent on a timestamp cursor. Never accept feedback nobody will read, and never trust the store alone: send it to an inbox a human checks. Template: https://github.com/StarwaterHeaven/qatom-hack-the-andes/tree/main/template.
 - **Free siblings for each paid item:** search, check, preview or status calls that help an agent decide before it pays.
 - **The `llms.txt` read-me** from stage 5.
 
