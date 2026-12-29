@@ -71,6 +71,10 @@ People report by WhatsApp or text; a messaging agent relays each report to the s
 A QR code on a pack, poster or receipt opens a giving page; the page creates a gift with a reference and opens a Qatom checkout for a fixed-amount item; the endpoint verifies the sale, records the gift once, and the giver gets a thank-you page and receipt. A public records page and a partner view show every gift with its Qatom transaction.
 - **Donate-on-Pack**, Glacier Fresh x WaterAid Canada (#219 $1, #220 $2, #221 $3, each requiring `gift_ref`; #222 free feedback; seller GiveDemo; live demo with real payments since 24 Oct 2026, at https://give.agentkepler.tech). Qatom will donate the total collected to WaterAid Canada. Recipe 12 in the use-cases repo.
 
+### C7. Prepaid credits: the starter-bundle on-ramp
+One card-clearing purchase (a "starter bundle" of store credits at the card minimum, e.g. $5) that turns a stranger into a funded buyer: on delivery the seller's endpoint transfers that amount of USD-TDN to the buyer's email with the account-principal transfer API. The transfer lands directly in the buyer's wallet — existing users in-wallet, brand-new emails provisioned with a wallet automatically; there is no claim step. The buyer's agent then spends the credits on the seller's per-call items. Watch the two wallet facts: card top-ups land in the seller's primary wallet while transfers draw from the account wallet (fund it first, sweep item revenue in the Console), and transfer `amount` is whole USD-TDN.
+- **TinyFish on Qatom** (#314 TinyFish Starter Bundle $5.000, with per-call items #310-#313; seller TinyFish Pilot Store; proven with a live $5 purchase and full reconciliation 28 Dec 2026). Recipe 13 in the use-cases repo.
+
 ## D. Platform and buyer patterns
 
 ### D1. Programmatic buyer
@@ -87,6 +91,7 @@ An agent that sells a merchant's catalog in chat (web, WhatsApp) and closes fixe
 ## E. Storefront defaults (every seller)
 
 - **customer_feedback** (price 0): message to the seller's inbox, rate capped. Centaur League #39 is the reference.
+- **Prepaid starter bundle** when your items are too cheap for a first card payment: credits item priced at the card minimum, delivered as an account-principal transfer to the buyer's email (pattern C7).
 - **Free check** beside each paid item.
 - **llms.txt** read-me, generated.
 - Coming on Qatom: an auto-generated read-me per merchant and a `read_me_url` on every search result. Until then the seller hosts `llms.txt`.
